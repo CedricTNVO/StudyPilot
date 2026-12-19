@@ -1,0 +1,49 @@
+StudyPilot — Third-Party Components Notice
+第三方组件许可说明
+=========================================
+
+本项目的源代码采用 MIT 许可证，见同目录 `LICENSE`。
+
+以下第三方组件**不适用**该 MIT 许可证，各自遵循其原始许可条款。
+使用、再分发本项目（尤其是分发打包后的可执行文件）时，须同时满足下列义务。
+
+| 组件 | 用途 | 许可证 | 备注 |
+|---|---|---|---|
+| PySide6 (Qt for Python) | 桌面界面 | LGPL v3 / GPL v2+ | 见下方 LGPL 义务说明 |
+| Qt (PySide6 所绑定) | 界面底层库 | LGPL v3 | 同上 |
+| MediaPipe | 人体姿态推理 | Apache-2.0 | 作为可选依赖，不随仓库分发 |
+| pose_landmarker_lite.task | 判断画面里有没有人 | Apache-2.0 | 模型文件随仓库提供于 `modules/visual/` |
+| OpenCV (opencv-python) | 摄像头取帧 | Apache-2.0 | |
+| NumPy | 数值计算 | BSD-3-Clause | |
+| sounddevice | 麦克风采集 | MIT | |
+| PortAudio | 音频后端（sounddevice 内置） | MIT-like | |
+
+各组件的许可条款以其官方发布内容为准；本表仅为便于查阅的摘要，不构成法律意见。
+
+
+PySide6 / Qt 的 LGPL 义务（打包分发时请注意）
+---------------------------------------------
+
+LGPL v3 允许你在闭源程序中使用动态链接的库，但要求：
+
+1. **保留版权声明与许可证文本**：随发行物提供 Qt / PySide6 的许可证副本，
+   或在文档中明确指明所用组件与获取方式；
+2. **允许用户替换该库**：不要把 PySide6/Qt 与你的代码静态链接或强行合并为
+   不可分割的整体。本项目使用 PyInstaller **onedir** 方式打包，
+   PySide6 相关 DLL 以独立文件形式存在于 `_internal\` 目录中，
+   用户可以替换，符合要求；
+3. **提供完整的使用条款副本或获取途径**：在 `README` / 本文件中列出组件名称、
+   版本与官方下载地址即可；
+4. 若你对 Qt/PySide6 本身做了修改，需公开修改后的源码。
+
+官方许可信息：
+- Qt:        https://www.qt.io/qt-licensing
+- PySide6:   https://pypi.org/project/PySide6/
+
+
+模型与数据说明
+--------------
+
+- 姿态模型仅用于判断"画面中是否存在人体"，不涉及人脸识别或身份识别。
+- 模型文件的训练数据与使用限制见 MediaPipe 官方说明：
+  https://github.com/google-ai-edge/mediapipe

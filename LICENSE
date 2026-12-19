@@ -19,18 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-第三方组件说明 / Third-party notice
-
-本项目附带或依赖以下第三方组件，它们各自适用自己的许可证，不受上述 MIT 许可证约束：
-
-- PySide6 (Qt for Python)  ......... LGPL v3 / GPL v2+
-- MediaPipe 及随仓库提供的姿态模型 .. Apache-2.0
-- OpenCV ........................... Apache-2.0
-- NumPy ............................ BSD-3-Clause
-- sounddevice / PortAudio .......... MIT / MIT-like
-
-分发可执行文件（打包产物）时，请同时遵守 PySide6 的 LGPL 义务
-（允许用户替换该库，并保留版权声明）。

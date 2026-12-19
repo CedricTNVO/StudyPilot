@@ -204,4 +204,4 @@ pip install --target vendor_mp mediapipe matplotlib
 注意：第三方组件适用各自许可证（PySide6 为 LGPL v3 / GPL v2+，MediaPipe 与 OpenCV 为
 Apache-2.0，NumPy 为 BSD-3-Clause，sounddevice 为 MIT）。
 **分发打包后的可执行文件时需同时满足 PySide6 的 LGPL 义务**
-（保留版权声明、允许用户替换该库），`LICENSE` 文件末尾已注明。
+（保留版权声明、允许用户替换该库）。组件清单与义务说明见 [NOTICE](NOTICE)。
