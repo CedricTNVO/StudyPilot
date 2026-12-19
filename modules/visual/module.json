@@ -1,0 +1,87 @@
+{
+  "module_id": "visual",
+  "title": "视觉辅助",
+  "version": "2.0.0",
+  "entry": "module.py:VisualModule",
+  "panel": "ui_panel.py:VisualPanel",
+  "enabled_by_default": false,
+  "lifetime": "app",
+  "requires": [],
+  "config_defaults": {
+    "consent_granted": false,
+    "sample_interval_s": 1.0,
+    "still_diff": 1.5,
+    "retention_days": 7,
+    "simulate": false,
+    "away_min_s": 30.0,
+    "suspect_min_s": 300.0,
+    "confirm_min_s": 600.0,
+    "snapshot_on_sleep": true,
+    "snapshot_retention_days": 7,
+    "preview_width": 480,
+    "preview_height": 360
+  },
+  "provides_events": [
+    "visual.frame",
+    "visual.away_started",
+    "visual.away_ended",
+    "visual.sleep_suspect",
+    "visual.sleep_confirmed",
+    "visual.sleep_ended",
+    "visual.error"
+  ],
+  "consumes_events": [
+    "session.state_changed"
+  ],
+  "card": "card.py:VisualCard",
+  "config_labels": {
+    "consent_granted": {
+      "label": "摄像头授权",
+      "desc": "必须勾选才会开启摄像头；不勾选则不采集"
+    },
+    "sample_interval_s": {
+      "label": "取样间隔（秒）",
+      "desc": "每隔多久看一帧画面"
+    },
+    "still_diff": {
+      "label": "静止判定阈值",
+      "desc": "画面变化小于这个值就算「没动」"
+    },
+    "retention_days": {
+      "label": "记录保留天数",
+      "desc": "超过这个天数的检测记录自动清理"
+    },
+    "simulate": {
+      "label": "模拟模式",
+      "desc": "不用摄像头，用模拟画面验证功能"
+    },
+    "away_min_s": {
+      "label": "离席判定时长（秒）",
+      "desc": "连续这么久找不到人，才算离席"
+    },
+    "suspect_min_s": {
+      "label": "疑似睡着时长（秒）",
+      "desc": "有人但这么久完全不动 → 记「疑似睡着」"
+    },
+    "confirm_min_s": {
+      "label": "确认睡着时长（秒）",
+      "desc": "有人但这么久完全不动 → 记「确认睡着」并拍照"
+    },
+    "snapshot_on_sleep": {
+      "label": "确认睡着时拍照",
+      "desc": "关闭后只记录事件，不保存照片"
+    },
+    "snapshot_retention_days": {
+      "label": "照片保留天数",
+      "desc": "超过这个天数的照片自动删除"
+    },
+    "preview_width": {
+      "label": "预览宽度（像素）",
+      "desc": "画面预览的宽度；越大越清晰，只影响本机显示"
+    },
+    "preview_height": {
+      "label": "预览高度（像素）",
+      "desc": "画面预览的高度；越大越清晰，只影响本机显示"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "module_id": "demo",
+  "title": "演示模块",
+  "version": "1.0.0",
+  "entry": "module.py:DemoModule",
+  "enabled_by_default": true,
+  "requires": [],
+  "config_defaults": {
+    "tick_ms": 200,
+    "simulate_every_n": 10,
+    "fail_after": 0
+  },
+  "provides_events": [
+    "demo.tick",
+    "demo.simulated_event"
+  ],
+  "consumes_events": [
+    "session.state_changed"
+  ],
+  "config_labels": {
+    "tick_ms": {
+      "label": "心跳间隔（毫秒）",
+      "desc": "演示模块每隔多久发一次心跳事件"
+    },
+    "simulate_every_n": {
+      "label": "每多少次模拟一次事件",
+      "desc": "演示用：每隔多少次心跳发一条业务事件"
+    },
+    "fail_after": {
+      "label": "多少次后模拟故障",
+      "desc": "演示用：0 表示不模拟故障"
+    }
+  }
+}

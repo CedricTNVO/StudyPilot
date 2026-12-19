@@ -1,0 +1,50 @@
+{
+  "module_id": "scheduler",
+  "title": "任务调度",
+  "version": "1.0.0",
+  "entry": "module.py:SchedulerModule",
+  "panel": "ui_panel.py:SchedulerPanel",
+  "enabled_by_default": true,
+  "lifetime": "app",
+  "requires": [],
+  "config_defaults": {
+    "poll_interval_s": 2.0,
+    "start_tolerance_min": 3,
+    "stop_tolerance_min": 3,
+    "auto_start": true,
+    "auto_stop": true
+  },
+  "provides_events": [
+    "schedule.fired",
+    "schedule.due_stop",
+    "schedule.error"
+  ],
+  "consumes_events": [
+    "session.state_changed",
+    "session.stopped"
+  ],
+  "card": "card.py:SchedulerCard",
+  "nav_group": "后台服务",
+  "config_labels": {
+    "poll_interval_s": {
+      "label": "检查间隔（秒）",
+      "desc": "每隔多久检查一次有没有到点"
+    },
+    "start_tolerance_min": {
+      "label": "启动容差（分钟）",
+      "desc": "错过时间点后，多少分钟内仍然可以启动"
+    },
+    "stop_tolerance_min": {
+      "label": "停止容差（分钟）",
+      "desc": "错过结束时间后，多少分钟内仍然可以停止"
+    },
+    "auto_start": {
+      "label": "到点自动启动",
+      "desc": "关闭后只保留手动启动"
+    },
+    "auto_stop": {
+      "label": "到点自动停止",
+      "desc": "关闭后只保留手动停止"
+    }
+  }
+}

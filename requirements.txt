@@ -1,0 +1,17 @@
+# ---- 运行依赖 ----
+PySide6>=6.6            # 桌面界面外壳（核心逻辑与无界面自检不依赖它）
+sounddevice>=0.4        # 麦克风采集
+numpy>=1.26             # 数值计算（音频与图像）
+opencv-python>=4.8      # 摄像头取帧（视觉辅助）
+
+# ---- 开发 / 测试 ----
+pytest>=8
+pytest-qt>=4            # 可选，仅用于界面接线测试（offscreen）
+
+# ---- 可选：离席检测（未安装时视觉模块自动降级为"仅静止检测"）----
+# 体积较大，不随仓库分发；安装方式见 README：
+#   pip install --target vendor_mp mediapipe matplotlib
+# mediapipe>=0.10
+
+# ---- 打包 ----
+# pyinstaller>=6

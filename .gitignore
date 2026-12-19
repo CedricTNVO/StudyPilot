@@ -1,0 +1,45 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ---- 构建产物（体积巨大，不入库）----
+build/
+build_*/
+dist/
+dist_*/
+*.spec.bak
+pack/StudyPilot_app.zip
+*.zip
+
+# ---- 第三方依赖缓存（按 README 重新下载即可）----
+vendor_mp/
+
+# ---- 运行期数据 ----
+*.db
+*.db-wal
+*.db-shm
+StudyPilot_Data/
+_smoke/
+Logs/
+Reports/
+Snapshots/
+Backups/
+smoke_report.txt
+config.json
+dashboard_layout.json
+
+# ---- 开发临时输出 ----
+tools/spike_out/
+tools/_selftest_out/
+*.log
+
+# ---- 编辑器/系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

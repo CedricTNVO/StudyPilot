@@ -1,0 +1,116 @@
+{
+  "module_id": "audio",
+  "title": "音频监测",
+  "version": "1.0.0",
+  "entry": "module.py:AudioModule",
+  "panel": "ui_panel.py:AudioPanel",
+  "enabled_by_default": true,
+  "requires": [],
+  "config_defaults": {
+    "device": "default",
+    "sample_rate": 0,
+    "window_s": 0.5,
+    "stat_interval_s": 1.0,
+    "spl_offset_db": 100.0,
+    "hysteresis_db": 3.0,
+    "min_duration_s": 3.0,
+    "quiet_max_db": 40.0,
+    "tolerance_max_db": 50.0,
+    "whisper_max_db": 60.0,
+    "talk_max_db": 70.0,
+    "read_target_db": 80.0,
+    "low_remind_enabled": true,
+    "low_remind_min_duration_s": 10.0,
+    "low_remind_interval_s": 60.0,
+    "low_remind_max_per_event": 3,
+    "retention_days": 90,
+    "simulate": false
+  },
+  "provides_events": [
+    "audio.volume",
+    "audio.event_started",
+    "audio.event_ended",
+    "audio.reminder",
+    "audio.read_ok",
+    "audio.device_error",
+    "audio.quality_drop"
+  ],
+  "consumes_events": [
+    "session.state_changed"
+  ],
+  "card": "card.py:AudioCard",
+  "config_labels": {
+    "device": {
+      "label": "录音设备",
+      "desc": "填写设备名称；default 表示用系统默认麦克风"
+    },
+    "sample_rate": {
+      "label": "采样率（Hz）",
+      "desc": "0 表示按设备默认，一般不用改"
+    },
+    "window_s": {
+      "label": "分析窗口（秒）",
+      "desc": "每次用多长的一小段声音来算音量；越小越灵敏"
+    },
+    "stat_interval_s": {
+      "label": "记录间隔（秒）",
+      "desc": "每隔多少秒往数据库记一条音量"
+    },
+    "spl_offset_db": {
+      "label": "分贝校准偏移",
+      "desc": "屏幕显示的分贝 = 原始值 + 这个数。需要按真机实测调整"
+    },
+    "hysteresis_db": {
+      "label": "档位回差（dB）",
+      "desc": "防止音量在两个档位的边界上来回跳动"
+    },
+    "min_duration_s": {
+      "label": "最短持续（秒）",
+      "desc": "达到某个档位至少要持续这么久，才算一次事件"
+    },
+    "quiet_max_db": {
+      "label": "安静上限（dB）",
+      "desc": "低于这个值算「安静自习」"
+    },
+    "tolerance_max_db": {
+      "label": "容忍上限（dB）",
+      "desc": "低于这个值算「耳语 / 翻书」"
+    },
+    "whisper_max_db": {
+      "label": "低声说话上限（dB）",
+      "desc": "低于这个值算「低声说话」"
+    },
+    "talk_max_db": {
+      "label": "明显交谈上限（dB）",
+      "desc": "超过这个值算「严重吵闹」"
+    },
+    "read_target_db": {
+      "label": "早读达标线（dB）",
+      "desc": "早读 / 晚诵模式下达到这个值算达标"
+    },
+    "low_remind_enabled": {
+      "label": "音量过低提醒",
+      "desc": "长时间没人出声时提醒一下"
+    },
+    "low_remind_min_duration_s": {
+      "label": "提醒触发时长（秒）",
+      "desc": "安静持续这么久才提醒"
+    },
+    "low_remind_interval_s": {
+      "label": "提醒间隔（秒）",
+      "desc": "两次提醒之间至少隔多久"
+    },
+    "low_remind_max_per_event": {
+      "label": "单次最多提醒次数",
+      "desc": "同一段安静最多提醒几次"
+    },
+    "retention_days": {
+      "label": "数据保留天数",
+      "desc": "超过这个天数的记录自动清理"
+    },
+    "simulate": {
+      "label": "模拟模式",
+      "desc": "不接麦克风，用模拟数据验证功能"
+    }
+  }
+}

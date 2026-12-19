@@ -1,0 +1,13 @@
+[project]
+name = "StudyPilot"
+version = "0.1.0"
+description = "学生辅助学习系统 - 阶段一基础框架（核心架构与运行基础设施）"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore::DeprecationWarning:anyio.*",
+]

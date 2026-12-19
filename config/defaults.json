@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "StudyPilot",
+    "version": "1.0.0",
+    "data_dir_prompt_first_run": true
+  },
+  "log": {
+    "level": "INFO",
+    "file_rotation_max_bytes": 5242880,
+    "file_rotation_backup_count": 5,
+    "db_min_level": "WARNING",
+    "retention_days": 30
+  },
+  "event_bus": {
+    "queue_maxsize": 10000,
+    "overflow_policy_critical": "BLOCK",
+    "overflow_policy_bulk": "DROP_OLDEST_WITH_ERROR"
+  },
+  "demo": {
+    "tick_ms": 200,
+    "simulate_every_n": 10,
+    "fail_after": 0
+  }
+}

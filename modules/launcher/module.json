@@ -1,0 +1,25 @@
+{
+  "module_id": "launcher",
+  "title": "定时运行",
+  "version": "1.0.0",
+  "entry": "module.py:LauncherModule",
+  "panel": "ui_panel.py:LauncherPanel",
+  "enabled_by_default": true,
+  "lifetime": "app",
+  "nav_group": "系统管理",
+  "requires": [],
+  "config_defaults": {
+    "poll_interval_s": 5.0
+  },
+  "provides_events": [
+    "launcher.fired",
+    "launcher.error"
+  ],
+  "consumes_events": [],
+  "config_labels": {
+    "poll_interval_s": {
+      "label": "检查间隔（秒）",
+      "desc": "每隔多久检查一次有没有到点"
+    }
+  }
+}

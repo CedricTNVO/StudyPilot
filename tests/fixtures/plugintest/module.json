@@ -1,0 +1,11 @@
+{
+  "module_id": "plugintest",
+  "title": "无侵入探针",
+  "version": "1.0.0",
+  "entry": "module.py:PluginTestModule",
+  "enabled_by_default": true,
+  "requires": [],
+  "config_defaults": {},
+  "provides_events": ["plugintest.tick"],
+  "consumes_events": []
+}

@@ -1,0 +1,39 @@
+{
+  "module_id": "report",
+  "title": "数据报告",
+  "version": "1.0.0",
+  "entry": "module.py:ReportModule",
+  "panel": "ui_panel.py:ReportPanel",
+  "enabled_by_default": true,
+  "lifetime": "app",
+  "requires": [],
+  "config_defaults": {
+    "rules_version": "objective-only-v1",
+    "include_rules": false,
+    "export_dir_name": "Reports"
+  },
+  "provides_events": [
+    "report.generated",
+    "report.error"
+  ],
+  "consumes_events": [
+    "session.stopped",
+    "session.state_changed"
+  ],
+  "card": "card.py:ReportCard",
+  "nav_group": "后台服务",
+  "config_labels": {
+    "rules_version": {
+      "label": "评分规则版本",
+      "desc": "标识当前用的哪一版规则；默认版本只出客观统计、不打分"
+    },
+    "include_rules": {
+      "label": "报告中附带评分规则",
+      "desc": "默认关闭：只出客观统计，不做评分"
+    },
+    "export_dir_name": {
+      "label": "报告文件夹名",
+      "desc": "报告保存在数据目录下的这个文件夹里"
+    }
+  }
+}
